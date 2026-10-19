@@ -27,7 +27,7 @@
         </div>
 
         <div class="friends-actions">
-          <common-button class="friends-apply-btn" variant="primary" @click="openApplyModal">+ 友链申请</common-button>
+          <common-button class="friends-apply-btn" variant="primary" @click="openApplyModal">+ 友链扩展</common-button>
         </div>
       </div>
 
@@ -58,7 +58,7 @@
 
     <common-modal
       v-model="applyModalVisible"
-      title="提交友链申请"
+      title="欢迎提交"
       ok-text="提交申请"
       cancel-text="取消"
       :confirm-loading="submittingApply"
@@ -73,7 +73,7 @@
           class="apply-input"
           type="text"
           maxlength="60"
-          placeholder="请输入网站名称"
+          placeholder="给你的网站起个名字吧"
         />
 
         <label class="apply-label" for="friend-url">网站链接</label>
@@ -83,7 +83,7 @@
           class="apply-input"
           type="text"
           maxlength="255"
-          placeholder="https://example.com"
+          placeholder="把网站地址放这里，例如 https://example.com"
         />
 
         <label class="apply-label" for="friend-description">网站说明</label>
@@ -93,9 +93,16 @@
           class="apply-textarea"
           rows="4"
           maxlength="300"
-          placeholder="请简要介绍一下你的网站内容"
+          placeholder="用几句话介绍你的网站，让大家快速认识你"
         ></textarea>
       </div>
+
+      <template slot="footer">
+        <common-button :disabled="submittingApply" @click="handleApplyCancel">取消</common-button>
+        <common-button variant="primary" :disabled="submittingApply" @click="submitApply">
+          {{ submittingApply ? "提交中..." : "提交" }}
+        </common-button>
+      </template>
     </common-modal>
   </div>
 </template>

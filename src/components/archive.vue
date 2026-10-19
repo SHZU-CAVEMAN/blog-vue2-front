@@ -50,7 +50,7 @@
 
       <div v-else class="archive-groups">
         <section v-for="categoryGroup in categoryGroups" :key="categoryGroup.name" class="archive-year-group">
-          <h3>{{ categoryGroup.name }} <small>{{ categoryGroup.articles.length }}</small></h3>
+          <h3>{{ categoryGroup.name }}</h3>
           <div
             v-for="article in categoryGroup.articles"
             :key="article.id"

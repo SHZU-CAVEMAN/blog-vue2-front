@@ -10,6 +10,7 @@
 		>
 			<div class="modal-wrap" :style="{ width }" @click.stop>
 				<div class="modal-header">
+					<!-- 弹窗头部标题 -->
 					<slot name="title">
 						<div class="modal-title">{{ title }}</div>
 					</slot>
@@ -19,10 +20,12 @@
 				</div>
 
 				<div v-if="!destroyOnClose || isVisible" class="modal-body">
+					<!-- 弹窗主体内容 -->
 					<slot></slot>
 				</div>
 
 				<div v-if="showFooter" class="modal-footer">
+					<!-- 调用方可通过 footer 插槽自定义底部按钮；未提供时使用默认按钮。 -->
 					<slot name="footer">
 						<button class="modal-btn" type="button" :disabled="confirmLoading" @click="handleCancel">
 							{{ cancelText }}
@@ -50,6 +53,7 @@ export default {
 			type: Boolean,
 			default: false,
 		},
+		// 弹窗是否可见
 		visible: {
 			type: Boolean,
 			default: null,
@@ -107,25 +111,30 @@ export default {
 		document.removeEventListener("keydown", this.handleKeydown);
 	},
 	methods: {
+		// 通知父组件弹窗状态变化
 		emitVisible(next) {
 			this.$emit("input", next);
 			this.$emit("update:visible", next);
 			this.$emit("visible-change", next);
 		},
+		// 处理键盘事件：esc退出弹窗
 		handleKeydown(e) {
 			if (!this.keyboard || !this.isVisible) return;
 			if (e.key === "Escape") {
 				this.handleCancel(e);
 			}
 		},
+		// 处理遮罩层点击事件：点击遮罩层退出弹窗
 		onMaskClick(e) {
 			if (!this.maskClosable) return;
 			this.handleCancel(e);
 		},
+		// 处理取消按钮点击事件
 		handleCancel(e) {
 			this.$emit("cancel", e);
 			this.emitVisible(false);
 		},
+		// 处理确认按钮点击事件
 		handleOk(e) {
 			this.$emit("ok", e);
 		},
