@@ -161,7 +161,9 @@ export default {
 	max-width: 96vw;
 	max-height: 92vh;
 	overflow-y: auto;
-	background: #fff;
+	background: var(--color-bg-surface);
+	color: var(--text-color-primary);
+	border: 1px solid var(--color-border-primary);
 	border-radius: 8px;
 	box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
 }
@@ -169,7 +171,7 @@ export default {
 .modal-header {
 	height: 56px;
 	padding: 0 20px;
-	border-bottom: 1px solid #f0f0f0;
+	border-bottom: 1px solid var(--color-border-primary);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -177,14 +179,14 @@ export default {
 
 .modal-title {
 	font-size: 16px;
-	color: #1f1f1f;
+	color: var(--text-color-primary);
 	font-weight: 500;
 }
 
 .modal-close {
 	border: none;
 	background: transparent;
-	color: #8c8c8c;
+	color: var(--text-color-secondary);
 	font-size: 16px;
 	width: 28px;
 	height: 28px;
@@ -193,17 +195,17 @@ export default {
 }
 
 .modal-close:hover {
-	color: #262626;
-	background: #f5f5f5;
+	color: var(--interactive-text-active);
+	background: var(--color-bg-muted);
 }
 
 .modal-body {
 	padding: 20px;
-	color: #262626;
+	color: var(--text-color-primary);
 }
 
 .modal-footer {
-	border-top: 1px solid #f0f0f0;
+	border-top: 1px solid var(--color-border-primary);
 	padding: 10px 16px;
 	display: flex;
 	justify-content: flex-end;
@@ -211,9 +213,9 @@ export default {
 }
 
 .modal-btn {
-	border: 1px solid #d9d9d9;
-	background: #fff;
-	color: #262626;
+	border: 1px solid var(--color-border-primary);
+	background: var(--color-bg-muted);
+	color: var(--text-color-primary);
 	border-radius: 6px;
 	height: 32px;
 	line-height: 30px;
@@ -222,8 +224,9 @@ export default {
 }
 
 .modal-btn:hover {
-	border-color: #4096ff;
-	color: #4096ff;
+	border-color: var(--interactive-text-active);
+	background: var(--color-bg-surface);
+	color: var(--interactive-text-active);
 }
 
 .modal-btn:disabled {
@@ -232,15 +235,15 @@ export default {
 }
 
 .modal-btn-primary {
-	border-color: #1677ff;
-	background: #1677ff;
-	color: #fff;
+	border-color: var(--color-button-primary-bg);
+	background: var(--color-button-primary-bg);
+	color: var(--color-button-primary-text);
 }
 
 .modal-btn-primary:hover {
-	border-color: #4096ff;
-	background: #4096ff;
-	color: #fff;
+	border-color: var(--color-button-primary-hover-bg);
+	background: var(--color-button-primary-hover-bg);
+	color: var(--color-button-primary-text);
 }
 
 .modal-fade-enter-active,

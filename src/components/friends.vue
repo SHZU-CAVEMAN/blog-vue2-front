@@ -98,10 +98,12 @@
       </div>
 
       <template slot="footer">
-        <common-button :disabled="submittingApply" @click="handleApplyCancel">取消</common-button>
-        <common-button variant="primary" :disabled="submittingApply" @click="submitApply">
-          {{ submittingApply ? "提交中..." : "提交" }}
-        </common-button>
+        <div class="apply-modal-actions">
+          <common-button variant="primary" :disabled="submittingApply" @click="handleApplyCancel">取消</common-button>
+          <common-button variant="primary" :disabled="submittingApply" @click="submitApply">
+            {{ submittingApply ? "提交中..." : "提交" }}
+          </common-button>
+        </div>
       </template>
     </common-modal>
   </div>
@@ -346,9 +348,18 @@ export default {
 
 <style scoped>
 .friends-page {
+  --color-button-primary-bg: #3d444c;
+  --color-button-primary-text: #ffffff;
+  --color-button-primary-hover-bg: #4b535c;
   width: min(62%, 1100px);
   margin: 2vh auto 0;
   box-sizing: border-box;
+}
+
+html[data-theme="dark"] .friends-page {
+  --color-button-primary-bg: #4b535c;
+  --color-button-primary-text: #e6edf3;
+  --color-button-primary-hover-bg: #626b75;
 }
 
 .friends-card {
@@ -417,6 +428,11 @@ export default {
 .apply-form {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+}
+
+.apply-modal-actions {
+  display: flex;
   gap: 8px;
 }
 
