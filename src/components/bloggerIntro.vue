@@ -65,7 +65,7 @@ export default {
     return {
       // 头像失败降级阶段：0=默认压缩图，1=原图兜底，2=本地静态图兜底。
       avatarFallbackStage: 0,
-      avatarFileId: 160,
+      avatarFileId: 166,
     };
   },
   computed: {

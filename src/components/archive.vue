@@ -23,28 +23,25 @@
         </div>
       </div>
 
-      <div v-if="mode === 'time'" class="archive-groups">
-        <section v-for="yearGroup in timeGroups" :key="yearGroup.year" class="archive-year-group">
+      <div v-if="mode === 'time'" class="archive-groups archive-time">
+        <section v-for="yearGroup in yearGroups" :key="yearGroup.year" class="archive-year-group">
           <h3>{{ yearGroup.year }} 年</h3>
-          <section v-for="monthGroup in yearGroup.months" :key="monthGroup.key" class="archive-month-group">
-            <h4>{{ monthGroup.month }} 月</h4>
-            <div
-              v-for="article in monthGroup.articles"
-              :key="article.id"
-              class="archive-article"
+          <div
+            v-for="article in yearGroup.articles"
+            :key="article.id"
+            class="archive-article"
+          >
+            <time>{{ getPublishDate(article) }}</time>
+            <router-link
+              :to="{
+                name: 'articleViewComponent',
+                params: { id: article.id, name: article.title },
+              }"
+              class="archive-article-title"
             >
-              <time>{{ getPublishDate(article) }}</time>
-              <router-link
-                :to="{
-                  name: 'articleViewComponent',
-                  params: { id: article.id, name: article.title },
-                }"
-                class="archive-article-title"
-              >
-                {{ article.title }}
-              </router-link>
-            </div>
-          </section>
+              {{ article.title }}
+            </router-link>
+          </div>
         </section>
       </div>
 
@@ -96,35 +93,22 @@ export default {
         return this.getDateValue(second) - this.getDateValue(first);
       });
     },
-    timeGroups() {
+    yearGroups() {
       const groups = {};
 
       this.sortedArticles.forEach((article) => {
-        const date = this.getDateParts(article);
-        const key = `${date.year}-${date.month}`;
+        const { year } = this.getDateParts(article);
 
-        if (!groups[date.year]) {
-          groups[date.year] = {
-            year: date.year,
-            months: {},
-          };
-        }
-        if (!groups[date.year].months[key]) {
-          groups[date.year].months[key] = {
-            key,
-            month: date.month,
+        if (!groups[year]) {
+          groups[year] = {
+            year,
             articles: [],
           };
         }
-        groups[date.year].months[key].articles.push(article);
+        groups[year].articles.push(article);
       });
 
-      return Object.values(groups)
-        .map((yearGroup) => ({
-          year: yearGroup.year,
-          months: Object.values(yearGroup.months).sort((first, second) => Number(second.month) - Number(first.month)),
-        }))
-        .sort((first, second) => Number(second.year) - Number(first.year));
+      return Object.values(groups).sort((first, second) => Number(second.year) - Number(first.year));
     },
     categoryGroups() {
       const groups = {};
@@ -255,7 +239,8 @@ export default {
   margin-top: 24px;
 }
 
-.archive-year-group h3 + .archive-article {
+.archive-year-group h3 + .archive-article,
+.archive-year-group h3 + .archive-month-group {
   margin-top: 14px;
 }
 
