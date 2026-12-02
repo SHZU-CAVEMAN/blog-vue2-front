@@ -48,6 +48,12 @@ const api = {
       return request.delete(`/friendlinks/${encodeURIComponent(id)}`);
     },
   },
+  setting: {
+    // 站点基础设置（网站名称 / 头像 / 图标）
+    getPublic() {
+      return request.get("/settings");
+    },
+  },
   system: {
     getPublicIp() {
       return request.get("http://api.ipify.org/?format=json");

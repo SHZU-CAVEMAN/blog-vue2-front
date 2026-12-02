@@ -53,9 +53,40 @@ export default {
       }
       setTimeout(run, 0);
     },
+    // 统一读取站点基础设置（站名 / 头像 / favicon），失败时保留代码里的默认值。
+    fetchSiteSettings() {
+      this.$api.setting.getPublic()
+        .then((res) => {
+          const data = res.data.data;
+          const siteName = data.site_name;
+          const avatarFileId = data.site_avatar_file_id;
+          const faviconFileId = data.site_favicon_file_id;
+          const toImageUrl = (fileId) => `/api/files/${fileId}`;
+
+          this.$store.dispatch("setSite", {
+            siteName,
+            avatarUrl: toImageUrl(avatarFileId),
+            faviconUrl: toImageUrl(faviconFileId),
+          });
+
+          document.title = siteName;
+
+          let iconLink = document.querySelector('link[rel="icon"]');
+          if (!iconLink) {
+            iconLink = document.createElement("link");
+            iconLink.rel = "icon";
+            document.head.appendChild(iconLink);
+          }
+          iconLink.href = toImageUrl(faviconFileId);
+        })
+        .catch((err) => {
+          console.warn("站点设置加载失败", err?.message || err);
+        });
+    },
   },
   created() {
     this.deferFetchComments();
+    this.fetchSiteSettings();
     // 监听评论新增事件，实现“提交后仅刷新评论”而不是整页刷新。
     this.$bus.$on("commentAdded", this.handleCommentAdded);
   },

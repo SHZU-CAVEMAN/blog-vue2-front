@@ -61,39 +61,9 @@
 <script>
 export default {
   name: "bloggerIntroComponent",
-  data() {
-    return {
-      // 头像失败降级阶段：0=默认压缩图，1=原图兜底，2=本地静态图兜底。
-      avatarFallbackStage: 0,
-      avatarFileId: 166,
-    };
-  },
   computed: {
     pictureOriginUrl() {
-      return `/api/files/${encodeURIComponent(this.avatarFileId)}`;
-    },
-    // 本地静态头像兜底：当线上资源无法访问时，避免一直重试导致闪烁。
-    localAvatarFallbackUrl() {
-      return require("../assets/caveman.jpg");
-    },
-  },
-  methods: {
-    handleAvatarError(event) {
-      const img = event.target;
-
-      // 第一次失败：压缩图/现代格式失败后回退原图。
-      if (this.avatarFallbackStage === 0) {
-        this.avatarFallbackStage = 1;
-        img.src = this.pictureOriginUrl;
-        return;
-      }
-
-      // 第二次失败：原图也失败则回退本地静态图，彻底止损。
-      if (this.avatarFallbackStage === 1) {
-        this.avatarFallbackStage = 2;
-        img.src = this.localAvatarFallbackUrl;
-        return;
-      }
+      return this.$store.state.site.avatarUrl;
     },
   },
 };
