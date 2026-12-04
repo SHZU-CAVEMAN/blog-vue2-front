@@ -67,6 +67,10 @@ export default {
             siteName,
             avatarUrl: toImageUrl(avatarFileId),
             faviconUrl: toImageUrl(faviconFileId),
+            introShowAvatar: data.intro_show_avatar,
+            introShowText: data.intro_show_text,
+            introText: data.intro_text,
+            introSource: data.intro_source,
           });
 
           document.title = siteName;

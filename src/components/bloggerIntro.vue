@@ -1,6 +1,6 @@
 <template>
-  <div class="bloggerIntro">
-    <div class="blogger-profile">
+  <div v-if="showAvatar || showText" class="bloggerIntro" :class="{ 'is-centered': !showAvatar || !showText }">
+    <div v-if="showAvatar" class="blogger-profile">
       <div class="profile-avatar-wrap">
       <!--
         头像图像优化：
@@ -51,10 +51,7 @@
       </div>
     </div>
 
-    <blockquote class="blogger-quote">
-      你拥有青春的时候，就要感受它。不要虚掷你的黄金时代，不要去倾听枯燥乏味的东西，不要设法挽留无望的失败，不要把你的生命献给无知、平庸和低俗。这些都是我们时代病态的目标，虚假的理想。活着！把你宝贵的内在生命活出来。什么都别错过。
-      <span class="blogger-quote-source">——王尔德《道林·格雷的画像》</span>
-    </blockquote>
+    <blockquote v-if="showText" class="blogger-quote">{{ introText }}<span v-if="introSource" class="blogger-quote-source">{{ introSource }}</span></blockquote>
   </div>
 </template>
 
@@ -64,6 +61,18 @@ export default {
   computed: {
     pictureOriginUrl() {
       return this.$store.state.site.avatarUrl;
+    },
+    showAvatar() {
+      return this.$store.state.site.introShowAvatar;
+    },
+    showText() {
+      return this.$store.state.site.introShowText;
+    },
+    introText() {
+      return this.$store.state.site.introText;
+    },
+    introSource() {
+      return this.$store.state.site.introSource;
     },
   },
 };
@@ -80,6 +89,16 @@ export default {
   padding: 16px 24px;
   background: transparent;
   box-sizing: border-box;
+}
+
+/* 只显示头像或只显示文字时，内容整体居中 */
+.bloggerIntro.is-centered {
+  justify-content: center;
+}
+
+.bloggerIntro.is-centered .blogger-quote {
+  flex: 0 1 auto;
+  max-width: 70ch;
 }
 
 .blogger-profile {
@@ -112,6 +131,7 @@ export default {
   font-size: var(--font-size-md);
   line-height: var(--line-height-relaxed);
   text-align: left;
+  white-space: pre-line;
 }
 
 .blogger-quote-source {
@@ -222,6 +242,10 @@ img {
     flex-direction: column;
     gap: 16px;
     padding: 16px;
+  }
+
+  .bloggerIntro.is-centered {
+    align-items: center;
   }
 
   .blogger-profile {
