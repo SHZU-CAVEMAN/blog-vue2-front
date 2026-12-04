@@ -17,17 +17,10 @@ const request = axios.create({
 });
 
 request.interceptors.request.use((config) => {
-
-  const requestUrl = (config && config.url) || "";
-  // 评论相关接口使用 HttpOnly Cookie，不附带 localStorage token。
-  if (/^\/(comment)\//.test(requestUrl)) {
-    return config;
-  }
-
-  const token = localStorage.getItem("token");
-  if (token) {
-    config.headers.Authorization = token;
-  }
+  // 前台是公开站点：文章、评论、站点设置都是公开接口。
+  // 评论身份由 HttpOnly Cookie 承担，不使用 localStorage token。
+  // 同源部署后 localStorage 中可能存在后台 token，绝不能带给 /articles 等接口，
+  // 否则后端 optionalAuth 会按管理员身份返回未发布文章、被禁用的评论。
   return config;
 });
 
