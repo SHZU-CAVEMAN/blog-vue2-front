@@ -76,6 +76,7 @@ export default {
 </script>
 
 <style scoped>
+/* 外层沿用文章卡片样式：白底 + 细边框 + 圆角 + 内边距 */
 .bloggerIntro {
   display: flex;
   align-items: center;
@@ -83,8 +84,10 @@ export default {
   gap: 28px;
   width: 100%;
   height: auto;
-  padding: 16px 24px;
-  background: transparent;
+  padding: 2vh 3vh;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-primary);
+  border-radius: 10px;
   box-sizing: border-box;
 }
 
@@ -119,11 +122,15 @@ export default {
   gap: 12px;
 }
 
+/* 文字描述沿用文章卡片内文区样式：浅色底 + 细边框 + 小圆角 */
 .blogger-quote {
+  flex: 1 1 auto;
   min-width: 0;
   margin: 0;
-  padding-left: 20px;
-  border-left: 2px solid var(--color-border-primary);
+  padding: 1vh 1.2vh;
+  background-color: var(--color-bg-muted);
+  border: 1px solid var(--color-border-primary);
+  border-radius: 6px;
   color: var(--text-color-secondary);
   font-size: var(--font-size-md);
   line-height: var(--line-height-relaxed);
@@ -232,7 +239,9 @@ img {
     align-items: stretch;
     flex-direction: column;
     gap: 16px;
-    padding: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    box-sizing: border-box;
   }
 
   .bloggerIntro.is-centered {
@@ -244,7 +253,7 @@ img {
   }
 
   .blogger-quote {
-    padding-left: 16px;
+    padding: 8px 10px;
   }
 }
 </style>
