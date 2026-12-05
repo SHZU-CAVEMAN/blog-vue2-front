@@ -51,7 +51,7 @@
       </div>
     </div>
 
-    <blockquote v-if="showText" class="blogger-quote">{{ introText }}<span v-if="introSource" class="blogger-quote-source">{{ introSource }}</span></blockquote>
+    <blockquote v-if="showText" class="blogger-quote">{{ introText }}</blockquote>
   </div>
 </template>
 
@@ -70,9 +70,6 @@ export default {
     },
     introText() {
       return this.$store.state.site.introText;
-    },
-    introSource() {
-      return this.$store.state.site.introSource;
     },
   },
 };
@@ -132,12 +129,6 @@ export default {
   line-height: var(--line-height-relaxed);
   text-align: left;
   white-space: pre-line;
-}
-
-.blogger-quote-source {
-  display: block;
-  margin-top: 8px;
-  text-align: right;
 }
 
 .icon-link {

@@ -6,7 +6,6 @@ export default {
     introShowAvatar: false,
     introShowText: false,
     introText: "",
-    introSource: "",
   },
   actions: {
     setSite({ commit }, data) {
@@ -21,7 +20,6 @@ export default {
       state.introShowAvatar = data.introShowAvatar;
       state.introShowText = data.introShowText;
       state.introText = data.introText;
-      state.introSource = data.introSource;
     },
   },
 };
